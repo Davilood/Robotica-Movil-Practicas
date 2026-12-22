@@ -12,8 +12,6 @@ El mapa es una imagen de 1012×1012 (más o menos 1 cm por píxel). Elijo píxel
 
 ![Partículas repartidas aleatoriamente](image-12.png)
 
-Ojo: `WebGUI.showParticles` modifica la lista que le pasas, así que siempre le paso una copia.
-
 ## Paso 2: el láser teórico
 
 Uso 10 haces del láser y, para cada partícula, lanzo un rayo por haz sobre el mapa, píxel a píxel, hasta que choca con una pared (máximo 5 m). Para comprobarlo puse una partícula a ojo encima del robot y comparé:
@@ -51,13 +49,6 @@ La posición estimada es la media ponderada de las partículas (el yaw con seno 
 
 Para saber si está localizado miro el **error** de la mejor partícula y la **concentración** (porcentaje de partículas cerca de la estimación). Con eso uso **200** partículas si está localizado, **800** si duda y **1500** si está perdido. Si la nube está concentrada pero el láser no cuadra durante varias actualizaciones, la población ha degenerado y la reinicio al azar.
 
-## Problema: no convergía
-
-La primera versión se reiniciaba cada 3 iteraciones y nunca convergía:
-
-- **Los muebles** no salen en el mapa, y daban errores de 2 m incluso en la posición correcta. Lo arreglé limitando el error de cada haz a 1 m y usando la mediana.
-- **Reiniciaba demasiado pronto.** Ahora solo reinicia si la nube está concentrada en un sitio malo.
-- **Era muy lento** en Python. Lo pasé a numpy, lanzando todos los rayos a la vez, y así puedo usar muchas más partículas.
 
 ## Resultados
 
